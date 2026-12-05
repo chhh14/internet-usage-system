@@ -47,3 +47,35 @@ def get_data():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+@app.route("/api/data", methods=["POST"])
+def add_data():
+    try:
+        data = request.get_json()
+
+        country = data.get("country")
+        year = data.get("year")
+        usage_rate = data.get("usage_rate")
+        data_source = data.get("data_source")
+
+        if not country or not year or usage_rate is None:
+            return jsonify({"error": "資料不完整"}), 400
+
+        with get_db_connection() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute("""
+                    INSERT INTO internet_usage
+                    (country, year, usage_rate, data_source)
+                    VALUES (%s, %s, %s, %s)
+                    RETURNING id
+                """, (country, year, usage_rate, data_source))
+
+                new_id = cursor.fetchone()[0]
+
+        return jsonify({
+            "message": "新增成功",
+            "id": new_id
+        }), 201
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
