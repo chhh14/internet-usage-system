@@ -331,20 +331,73 @@ async function loadData(country = "", year = "") {
                 tr.appendChild(td);
             });
 
-            // 修改按鈕
-            const actionTd = document.createElement("td");
-            const editButton = document.createElement("button");
+           // 操作按鈕
+const actionTd = document.createElement("td");
 
-            editButton.textContent = "修改";
-            editButton.className = "edit-button";
+// 修改按鈕
+const editButton = document.createElement("button");
 
-            editButton.addEventListener("click", function() {
-                openEditForm(item);
-            });
+editButton.textContent = "修改";
+editButton.className = "edit-button";
 
-            actionTd.appendChild(editButton);
-            tr.appendChild(actionTd);
+editButton.addEventListener("click", function() {
+    openEditForm(item);
+});
 
+actionTd.appendChild(editButton);
+
+
+// 刪除按鈕
+const deleteButton = document.createElement("button");
+
+deleteButton.textContent = "刪除";
+deleteButton.style.backgroundColor = "#dc2626";
+
+deleteButton.addEventListener("click", async function() {
+
+    const confirmed = confirm(
+        `確定要刪除「${item.country}」${item.year} 年的資料嗎？`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    deleteButton.disabled = true;
+    deleteButton.textContent = "刪除中...";
+
+    try {
+
+        const response = await fetch(`/api/data/${item.id}`, {
+            method: "DELETE"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "刪除失敗");
+        }
+
+        alert("刪除成功！");
+
+        await loadData(
+            document.getElementById("search-country").value.trim(),
+            document.getElementById("search-year").value.trim()
+        );
+
+    } catch (error) {
+
+        alert("刪除失敗：" + error.message);
+
+        deleteButton.disabled = false;
+        deleteButton.textContent = "刪除";
+
+    }
+
+});
+
+actionTd.appendChild(deleteButton);
+tr.appendChild(actionTd);
             table.appendChild(tr);
         });
 
