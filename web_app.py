@@ -1,43 +1,49 @@
 
+import os
+import psycopg
+from dotenv import load_dotenv
 from flask import Flask, render_template, jsonify
-import sqlite3
-from pathlib import Path
+
+load_dotenv()
 
 app = Flask(__name__)
 
-# 指定原本的 SQLite 資料庫位置
-BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "internet_usage.db"
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-
-# 連接資料庫
 def get_db_connection():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+    return psycopg.connect(DATABASE_URL)
 
-
-# 網站首頁
 @app.route("/")
 def index():
     return render_template("index.html")
 
-
-# 取得資料庫資料
 @app.route("/api/data")
 def get_data():
-    conn = get_db_connection()
+    try:
+        with get_db_connection() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute("""
+                    SELECT id, country, year, usage_rate, data_source
+                    FROM internet_usage
+                    ORDER BY id
+                """)
+                rows = cursor.fetchall()
 
-    cursor = conn.cursor()
-    cursor.execute("SELECT * FROM internet_usage")
-    rows = cursor.fetchall()
+        data = [
+            {
+                "id": row[0],
+                "country": row[1],
+                "year": row[2],
+                "usage_rate": float(row[3]),
+                "data_source": row[4]
+            }
+            for row in rows
+        ]
 
-    data = [dict(row) for row in rows]
+        return jsonify(data)
 
-    conn.close()
-
-    return jsonify(data)
-
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)
