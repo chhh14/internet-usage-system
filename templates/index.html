@@ -61,11 +61,11 @@
             background: #2563eb;
             color: white;
             border: none;
-            padding: 12px 24px;
+            padding: 10px 18px;
             border-radius: 7px;
             cursor: pointer;
-            font-size: 16px;
-            margin-right: 8px;
+            font-size: 15px;
+            margin: 3px;
         }
 
         button:hover {
@@ -83,6 +83,18 @@
 
         .secondary-button:hover {
             background: #475569;
+        }
+
+        .edit-button {
+            background: #0f766e;
+        }
+
+        .edit-button:hover {
+            background: #115e59;
+        }
+
+        .cancel-button {
+            background: #64748b;
         }
 
         table {
@@ -110,7 +122,7 @@
             color: #64748b;
         }
 
-        #form-message, #search-message {
+        #form-message, #search-message, #edit-message {
             margin-top: 15px;
             font-weight: bold;
         }
@@ -126,7 +138,7 @@
             }
 
             table {
-                min-width: 600px;
+                min-width: 700px;
             }
         }
     </style>
@@ -138,7 +150,7 @@
     <h1>使用網路的人口比例管理系統</h1>
     <p class="subtitle">亞洲國家與地區網路使用率資料管理</p>
 
-    <!-- 新增資料區塊 -->
+    <!-- 新增資料 -->
     <div class="card">
         <h2>新增網路使用率資料</h2>
 
@@ -178,7 +190,7 @@
         </form>
     </div>
 
-    <!-- 資料查詢區塊 -->
+    <!-- 資料查詢 -->
     <div class="card">
         <h2>資料查詢</h2>
 
@@ -207,6 +219,48 @@
         <p id="search-message"></p>
     </div>
 
+    <!-- 修改資料 -->
+    <div class="card" id="edit-card" hidden>
+        <h2>修改網路使用率資料</h2>
+
+        <form id="edit-form">
+            <input type="hidden" id="edit-id">
+
+            <div class="form-group">
+                <label for="edit-country">國家／地區</label>
+                <input type="text" id="edit-country" required>
+            </div>
+
+            <div class="form-group">
+                <label for="edit-year">年份</label>
+                <input type="number" id="edit-year"
+                       min="1900" max="2100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="edit-rate">網路使用率（%）</label>
+                <input type="number" id="edit-rate"
+                       min="0" max="100" step="0.1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="edit-source">資料來源</label>
+                <input type="text" id="edit-source" required>
+            </div>
+
+            <button type="submit" id="save-edit-button">
+                儲存修改
+            </button>
+
+            <button type="button" class="cancel-button"
+                    id="cancel-edit-button">
+                取消
+            </button>
+
+            <p id="edit-message"></p>
+        </form>
+    </div>
+
     <!-- 資料列表 -->
     <div class="card">
         <h2>網路使用率資料</h2>
@@ -221,6 +275,7 @@
                     <th>年份</th>
                     <th>網路使用率</th>
                     <th>資料來源</th>
+                    <th>操作</th>
                 </tr>
             </thead>
 
@@ -232,7 +287,7 @@
 
 <script>
 
-// 載入資料及查詢結果
+// 載入資料
 async function loadData(country = "", year = "") {
 
     const message = document.getElementById("message");
@@ -244,13 +299,8 @@ async function loadData(country = "", year = "") {
     try {
         const params = new URLSearchParams();
 
-        if (country) {
-            params.append("country", country);
-        }
-
-        if (year) {
-            params.append("year", year);
-        }
+        if (country) params.append("country", country);
+        if (year) params.append("year", year);
 
         const response = await fetch("/api/data?" + params.toString());
 
@@ -272,7 +322,6 @@ async function loadData(country = "", year = "") {
             ].forEach((value, index) => {
 
                 const td = document.createElement("td");
-
                 td.textContent = value ?? "";
 
                 if (index === 3) {
@@ -282,19 +331,131 @@ async function loadData(country = "", year = "") {
                 tr.appendChild(td);
             });
 
+            // 修改按鈕
+            const actionTd = document.createElement("td");
+            const editButton = document.createElement("button");
+
+            editButton.textContent = "修改";
+            editButton.className = "edit-button";
+
+            editButton.addEventListener("click", function() {
+                openEditForm(item);
+            });
+
+            actionTd.appendChild(editButton);
+            tr.appendChild(actionTd);
+
             table.appendChild(tr);
         });
 
-        message.textContent = `目前顯示 ${data.length} 筆資料`;
-
-        if (data.length === 0) {
-            message.textContent = "找不到符合條件的資料。";
-        }
+        message.textContent = data.length > 0
+            ? `目前顯示 ${data.length} 筆資料`
+            : "找不到符合條件的資料。";
 
     } catch (error) {
         message.textContent = "資料載入失敗，請稍後再試。";
     }
 }
+
+
+// 開啟修改表單
+function openEditForm(item) {
+
+    document.getElementById("edit-id").value = item.id;
+    document.getElementById("edit-country").value = item.country;
+    document.getElementById("edit-year").value = item.year;
+    document.getElementById("edit-rate").value = item.usage_rate;
+    document.getElementById("edit-source").value = item.data_source || "";
+
+    document.getElementById("edit-message").textContent = "";
+
+    const editCard = document.getElementById("edit-card");
+    editCard.hidden = false;
+
+    editCard.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+
+// 取消修改
+document.getElementById("cancel-edit-button").addEventListener("click",
+function() {
+    document.getElementById("edit-card").hidden = true;
+});
+
+
+// 儲存修改
+document.getElementById("edit-form").addEventListener("submit",
+async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("save-edit-button");
+    const editMessage = document.getElementById("edit-message");
+
+    const id = document.getElementById("edit-id").value;
+
+    const data = {
+        country: document.getElementById("edit-country").value.trim(),
+        year: Number(document.getElementById("edit-year").value),
+        usage_rate: Number(document.getElementById("edit-rate").value),
+        data_source: document.getElementById("edit-source").value.trim()
+    };
+
+    if (!data.country || !data.data_source ||
+        !Number.isInteger(data.year) ||
+        data.year < 1900 || data.year > 2100 ||
+        !Number.isFinite(data.usage_rate) ||
+        data.usage_rate < 0 || data.usage_rate > 100) {
+
+        editMessage.textContent = "請確認輸入資料正確。";
+        editMessage.style.color = "red";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "儲存中...";
+
+    try {
+
+        const response = await fetch(`/api/data/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "修改失敗");
+        }
+
+        editMessage.textContent = "修改成功！資料已更新。";
+        editMessage.style.color = "green";
+
+        await loadData(
+            document.getElementById("search-country").value.trim(),
+            document.getElementById("search-year").value.trim()
+        );
+
+        document.getElementById("edit-card").hidden = true;
+
+    } catch (error) {
+
+        editMessage.textContent = "修改失敗：" + error.message;
+        editMessage.style.color = "red";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "儲存修改";
+
+    }
+});
 
 
 // 查詢資料
@@ -307,6 +468,7 @@ async function() {
 
     if (year && (!Number.isInteger(Number(year)) ||
         Number(year) < 1900 || Number(year) > 2100)) {
+
         searchMessage.textContent = "請輸入正確的年份。";
         searchMessage.style.color = "red";
         return;
@@ -322,13 +484,15 @@ async function() {
 });
 
 
-// 顯示全部資料
+// 顯示全部
 document.getElementById("show-all-button").addEventListener("click",
 function() {
 
     document.getElementById("search-country").value = "";
     document.getElementById("search-year").value = "";
     document.getElementById("search-message").textContent = "";
+
+    document.getElementById("edit-card").hidden = true;
 
     loadData();
 });
