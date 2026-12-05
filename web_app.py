@@ -64,6 +64,54 @@ def get_data():
         return jsonify({"error": str(e)}), 500
 
 
+# 修改資料
+@app.route("/api/data/<int:data_id>", methods=["PUT"])
+def update_data(data_id):
+    try:
+        data = request.get_json()
+
+        country = data.get("country")
+        year = data.get("year")
+        usage_rate = data.get("usage_rate")
+        data_source = data.get("data_source")
+
+        if not country or not data_source or year is None or usage_rate is None:
+            return jsonify({"error": "資料不完整"}), 400
+
+        if not isinstance(year, int) or year < 1900 or year > 2100:
+            return jsonify({"error": "年份不正確"}), 400
+
+        usage_rate = float(usage_rate)
+
+        if usage_rate < 0 or usage_rate > 100:
+            return jsonify({"error": "網路使用率必須介於 0 到 100"}), 400
+
+        with get_db_connection() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute("""
+                    UPDATE internet_usage
+                    SET country = %s,
+                        year = %s,
+                        usage_rate = %s,
+                        data_source = %s
+                    WHERE id = %s
+                    RETURNING id
+                """, (country, year, usage_rate, data_source, data_id))
+
+                result = cursor.fetchone()
+
+        if result is None:
+            return jsonify({"error": "找不到這筆資料"}), 404
+
+        return jsonify({
+            "message": "修改成功",
+            "id": data_id
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 if __name__ == "__main__":
     app.run(debug=True)
 
