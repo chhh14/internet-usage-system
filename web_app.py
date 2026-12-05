@@ -17,16 +17,34 @@ def get_db_connection():
 def index():
     return render_template("index.html")
 
+
 @app.route("/api/data")
 def get_data():
     try:
+        country = request.args.get("country", "").strip()
+        year = request.args.get("year", "").strip()
+
+        query = """
+            SELECT id, country, year, usage_rate, data_source
+            FROM internet_usage
+            WHERE 1=1
+        """
+
+        params = []
+
+        if country:
+            query += " AND country ILIKE %s"
+            params.append(f"%{country}%")
+
+        if year:
+            query += " AND year = %s"
+            params.append(year)
+
+        query += " ORDER BY id"
+
         with get_db_connection() as conn:
             with conn.cursor() as cursor:
-                cursor.execute("""
-                    SELECT id, country, year, usage_rate, data_source
-                    FROM internet_usage
-                    ORDER BY id
-                """)
+                cursor.execute(query, params)
                 rows = cursor.fetchall()
 
         data = [
@@ -44,6 +62,7 @@ def get_data():
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
 
 if __name__ == "__main__":
     app.run(debug=True)
