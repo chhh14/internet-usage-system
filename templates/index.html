@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>使用網路的人口比例管理系統</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -13,12 +14,22 @@
             padding: 30px;
             color: #1e293b;
         }
+
         .container {
             max-width: 1000px;
             margin: auto;
         }
-        h1 { text-align: center; color: #1e3a8a; }
-        .subtitle { text-align: center; color: #64748b; }
+
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+        }
+
         .card {
             background: white;
             padding: 25px;
@@ -26,29 +37,144 @@
             margin-top: 25px;
             box-shadow: 0 3px 12px #00000010;
         }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
         }
+
         th, td {
             padding: 14px;
             border-bottom: 1px solid #e2e8f0;
             text-align: center;
         }
-        th { background: #dbeafe; }
-        .rate { color: #2563eb; font-weight: bold; }
-        #message { color: #64748b; }
+
+        th {
+            background: #dbeafe;
+        }
+
+        .rate {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        #message {
+            color: #64748b;
+        }
+
+        #form-message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 600px;
+            }
+        }
     </style>
 </head>
+
 <body>
 <div class="container">
+
     <h1>使用網路的人口比例管理系統</h1>
     <p class="subtitle">亞洲國家與地區網路使用率資料管理</p>
 
+    <!-- 新增資料區塊 -->
+    <div class="card">
+        <h2>新增網路使用率資料</h2>
+
+        <form id="add-form">
+
+            <div class="form-group">
+                <label for="country">國家／地區</label>
+                <input type="text" id="country"
+                       placeholder="例如：日本" required>
+            </div>
+
+            <div class="form-group">
+                <label for="year">年份</label>
+                <input type="number" id="year"
+                       min="1900" max="2100"
+                       placeholder="例如：2025" required>
+            </div>
+
+            <div class="form-group">
+                <label for="usage_rate">網路使用率（%）</label>
+                <input type="number" id="usage_rate"
+                       min="0" max="100" step="0.1"
+                       placeholder="例如：90.3" required>
+            </div>
+
+            <div class="form-group">
+                <label for="data_source">資料來源</label>
+                <input type="text" id="data_source"
+                       placeholder="例如：World Bank" required>
+            </div>
+
+            <button type="submit" id="submit-button">
+                新增資料
+            </button>
+
+            <p id="form-message"></p>
+        </form>
+    </div>
+
+    <!-- 資料列表 -->
     <div class="card">
         <h2>網路使用率資料</h2>
+
         <p id="message">正在載入資料...</p>
+
         <table>
             <thead>
                 <tr>
@@ -59,32 +185,50 @@
                     <th>資料來源</th>
                 </tr>
             </thead>
+
             <tbody id="data-table"></tbody>
         </table>
     </div>
+
 </div>
 
 <script>
+
+// 載入資料
 async function loadData() {
     const message = document.getElementById("message");
     const table = document.getElementById("data-table");
 
     try {
         const response = await fetch("/api/data");
-        if (!response.ok) throw new Error("資料讀取失敗");
+
+        if (!response.ok) {
+            throw new Error("資料讀取失敗");
+        }
 
         const data = await response.json();
+
         table.innerHTML = "";
 
         data.forEach(item => {
             const tr = document.createElement("tr");
 
-            [item.id, item.country, item.year,
-             item.usage_rate + "%", item.data_source]
-            .forEach((value, index) => {
+            [
+                item.id,
+                item.country,
+                item.year,
+                item.usage_rate + "%",
+                item.data_source
+            ].forEach((value, index) => {
+
                 const td = document.createElement("td");
-                td.textContent = value;
-                if (index === 3) td.className = "rate";
+
+                td.textContent = value ?? "";
+
+                if (index === 3) {
+                    td.className = "rate";
+                }
+
                 tr.appendChild(td);
             });
 
@@ -92,12 +236,83 @@ async function loadData() {
         });
 
         message.textContent = `目前共有 ${data.length} 筆資料`;
+
     } catch (error) {
         message.textContent = "資料載入失敗，請稍後再試。";
     }
 }
 
+
+// 新增資料
+document.getElementById("add-form").addEventListener("submit",
+async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("submit-button");
+    const formMessage = document.getElementById("form-message");
+
+    const data = {
+        country: document.getElementById("country").value.trim(),
+        year: Number(document.getElementById("year").value),
+        usage_rate: Number(document.getElementById("usage_rate").value),
+        data_source: document.getElementById("data_source").value.trim()
+    };
+
+    if (!data.country || !data.data_source ||
+        !Number.isInteger(data.year) ||
+        data.usage_rate < 0 || data.usage_rate > 100) {
+
+        formMessage.textContent = "請確認所有資料都正確填寫。";
+        formMessage.style.color = "red";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "新增中...";
+
+    try {
+
+        const response = await fetch("/api/data", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "新增失敗");
+        }
+
+        formMessage.textContent = "新增成功！資料已儲存。";
+        formMessage.style.color = "green";
+
+        document.getElementById("add-form").reset();
+
+        await loadData();
+
+    } catch (error) {
+
+        formMessage.textContent = "新增失敗：" + error.message;
+        formMessage.style.color = "red";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "新增資料";
+
+    }
+
+});
+
+
+// 網頁開啟時載入資料
 loadData();
+
 </script>
+
 </body>
 </html>
