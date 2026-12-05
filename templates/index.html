@@ -65,6 +65,7 @@
             border-radius: 7px;
             cursor: pointer;
             font-size: 16px;
+            margin-right: 8px;
         }
 
         button:hover {
@@ -74,6 +75,14 @@
         button:disabled {
             background: #94a3b8;
             cursor: not-allowed;
+        }
+
+        .secondary-button {
+            background: #64748b;
+        }
+
+        .secondary-button:hover {
+            background: #475569;
         }
 
         table {
@@ -101,7 +110,7 @@
             color: #64748b;
         }
 
-        #form-message {
+        #form-message, #search-message {
             margin-top: 15px;
             font-weight: bold;
         }
@@ -169,6 +178,35 @@
         </form>
     </div>
 
+    <!-- 資料查詢區塊 -->
+    <div class="card">
+        <h2>資料查詢</h2>
+
+        <div class="form-group">
+            <label for="search-country">國家／地區</label>
+            <input type="text" id="search-country"
+                   placeholder="例如：日本">
+        </div>
+
+        <div class="form-group">
+            <label for="search-year">年份</label>
+            <input type="number" id="search-year"
+                   min="1900" max="2100"
+                   placeholder="例如：2024">
+        </div>
+
+        <button type="button" id="search-button">
+            查詢資料
+        </button>
+
+        <button type="button" id="show-all-button"
+                class="secondary-button">
+            顯示全部
+        </button>
+
+        <p id="search-message"></p>
+    </div>
+
     <!-- 資料列表 -->
     <div class="card">
         <h2>網路使用率資料</h2>
@@ -194,21 +232,33 @@
 
 <script>
 
-// 載入資料
-async function loadData() {
+// 載入資料及查詢結果
+async function loadData(country = "", year = "") {
+
     const message = document.getElementById("message");
     const table = document.getElementById("data-table");
 
+    message.textContent = "正在載入資料...";
+    table.innerHTML = "";
+
     try {
-        const response = await fetch("/api/data");
+        const params = new URLSearchParams();
+
+        if (country) {
+            params.append("country", country);
+        }
+
+        if (year) {
+            params.append("year", year);
+        }
+
+        const response = await fetch("/api/data?" + params.toString());
 
         if (!response.ok) {
             throw new Error("資料讀取失敗");
         }
 
         const data = await response.json();
-
-        table.innerHTML = "";
 
         data.forEach(item => {
             const tr = document.createElement("tr");
@@ -235,12 +285,53 @@ async function loadData() {
             table.appendChild(tr);
         });
 
-        message.textContent = `目前共有 ${data.length} 筆資料`;
+        message.textContent = `目前顯示 ${data.length} 筆資料`;
+
+        if (data.length === 0) {
+            message.textContent = "找不到符合條件的資料。";
+        }
 
     } catch (error) {
         message.textContent = "資料載入失敗，請稍後再試。";
     }
 }
+
+
+// 查詢資料
+document.getElementById("search-button").addEventListener("click",
+async function() {
+
+    const country = document.getElementById("search-country").value.trim();
+    const year = document.getElementById("search-year").value.trim();
+    const searchMessage = document.getElementById("search-message");
+
+    if (year && (!Number.isInteger(Number(year)) ||
+        Number(year) < 1900 || Number(year) > 2100)) {
+        searchMessage.textContent = "請輸入正確的年份。";
+        searchMessage.style.color = "red";
+        return;
+    }
+
+    searchMessage.textContent = "正在查詢...";
+    searchMessage.style.color = "#64748b";
+
+    await loadData(country, year);
+
+    searchMessage.textContent = "查詢完成。";
+    searchMessage.style.color = "green";
+});
+
+
+// 顯示全部資料
+document.getElementById("show-all-button").addEventListener("click",
+function() {
+
+    document.getElementById("search-country").value = "";
+    document.getElementById("search-year").value = "";
+    document.getElementById("search-message").textContent = "";
+
+    loadData();
+});
 
 
 // 新增資料
@@ -261,6 +352,8 @@ async function(event) {
 
     if (!data.country || !data.data_source ||
         !Number.isInteger(data.year) ||
+        data.year < 1900 || data.year > 2100 ||
+        !Number.isFinite(data.usage_rate) ||
         data.usage_rate < 0 || data.usage_rate > 100) {
 
         formMessage.textContent = "請確認所有資料都正確填寫。";
