@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用網路的人口比例管理系統</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+        h1 { text-align: center; color: #1e3a8a; }
+        .subtitle { text-align: center; color: #64748b; }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        th { background: #dbeafe; }
+        .rate { color: #2563eb; font-weight: bold; }
+        #message { color: #64748b; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>使用網路的人口比例管理系統</h1>
+    <p class="subtitle">亞洲國家與地區網路使用率資料管理</p>
+
+    <div class="card">
+        <h2>網路使用率資料</h2>
+        <p id="message">正在載入資料...</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>編號</th>
+                    <th>國家／地區</th>
+                    <th>年份</th>
+                    <th>網路使用率</th>
+                    <th>資料來源</th>
+                </tr>
+            </thead>
+            <tbody id="data-table"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+async function loadData() {
+    const message = document.getElementById("message");
+    const table = document.getElementById("data-table");
+
+    try {
+        const response = await fetch("/api/data");
+        if (!response.ok) throw new Error("資料讀取失敗");
+
+        const data = await response.json();
+        table.innerHTML = "";
+
+        data.forEach(item => {
+            const tr = document.createElement("tr");
+
+            [item.id, item.country, item.year,
+             item.usage_rate + "%", item.data_source]
+            .forEach((value, index) => {
+                const td = document.createElement("td");
+                td.textContent = value;
+                if (index === 3) td.className = "rate";
+                tr.appendChild(td);
+            });
+
+            table.appendChild(tr);
+        });
+
+        message.textContent = `目前共有 ${data.length} 筆資料`;
+    } catch (error) {
+        message.textContent = "資料載入失敗，請稍後再試。";
+    }
+}
+
+loadData();
+</script>
+</body>
+</html>
