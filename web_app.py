@@ -111,6 +111,30 @@ def update_data(data_id):
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+# 刪除資料
+@app.route("/api/data/<int:data_id>", methods=["DELETE"])
+def delete_data(data_id):
+    try:
+        with get_db_connection() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute("""
+                    DELETE FROM internet_usage
+                    WHERE id = %s
+                    RETURNING id
+                """, (data_id,))
+
+                result = cursor.fetchone()
+
+        if result is None:
+            return jsonify({"error": "找不到這筆資料"}), 404
+
+        return jsonify({
+            "message": "刪除成功",
+            "id": data_id
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)
