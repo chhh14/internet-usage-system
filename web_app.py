@@ -2,7 +2,7 @@
 import os
 import psycopg
 from dotenv import load_dotenv
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request
 
 load_dotenv()
 
