@@ -754,6 +754,82 @@ async function() {
     }
 
 });
+
+// 網路使用率排名
+document.getElementById("ranking-button").addEventListener("click",
+async function() {
+
+    const year = document.getElementById("ranking-year").value;
+    const message = document.getElementById("ranking-message");
+    const table = document.getElementById("ranking-table");
+
+    if (!year || !Number.isInteger(Number(year)) ||
+        Number(year) < 1900 || Number(year) > 2100) {
+
+        message.textContent = "請輸入正確的年份。";
+        message.style.color = "red";
+        return;
+    }
+
+    message.textContent = "正在計算排名...";
+    table.innerHTML = "";
+
+    try {
+
+        const response = await fetch(
+            "/api/data?year=" + encodeURIComponent(year)
+        );
+
+        if (!response.ok) {
+            throw new Error("資料讀取失敗");
+        }
+
+        const data = await response.json();
+
+        if (data.length === 0) {
+            message.textContent = "這個年份沒有資料。";
+            return;
+        }
+
+        // 依照網路使用率由高到低排序
+        data.sort((a, b) =>
+            Number(b.usage_rate) - Number(a.usage_rate)
+        );
+
+        // 顯示排名
+        data.forEach((item, index) => {
+
+            const tr = document.createElement("tr");
+
+            const values = [
+                index + 1,
+                item.country,
+                item.year,
+                Number(item.usage_rate) + "%"
+            ];
+
+            values.forEach(value => {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+            });
+
+            table.appendChild(tr);
+        });
+
+        message.textContent =
+            `成功！共取得 ${data.length} 筆資料，已完成排名。`;
+
+        message.style.color = "green";
+
+    } catch (error) {
+
+        message.textContent = "排名失敗：" + error.message;
+        message.style.color = "red";
+
+    }
+
+});
     
 // 網頁開啟時載入資料
 loadData();
