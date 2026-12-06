@@ -261,6 +261,27 @@
         </form>
     </div>
 
+    <!-- 國家網路使用率比較 -->
+<div class="card">
+    <h2>國家網路使用率比較</h2>
+
+    <div class="form-group">
+        <label for="compare-year">選擇比較年份</label>
+        <input type="number"
+               id="compare-year"
+               min="1900"
+               max="2100"
+               placeholder="例如：2024">
+    </div>
+
+    <button type="button" id="compare-button">
+        開始比較
+    </button>
+
+    <p id="compare-message"></p>
+
+    <canvas id="compare-chart"></canvas>
+</div>
     <!-- 資料列表 -->
     <div class="card">
         <h2>網路使用率資料</h2>
