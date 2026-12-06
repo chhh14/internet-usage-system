@@ -639,7 +639,88 @@ async function(event) {
 
 });
 
+// 國家網路使用率比較
+let compareChart = null;
 
+document.getElementById("compare-button").addEventListener("click",
+async function() {
+
+    const year = document.getElementById("compare-year").value;
+    const message = document.getElementById("compare-message");
+
+    if (!year || !Number.isInteger(Number(year)) ||
+        Number(year) < 1900 || Number(year) > 2100) {
+        message.textContent = "請輸入正確的比較年份。";
+        message.style.color = "red";
+        return;
+    }
+
+    message.textContent = "正在取得比較資料...";
+    message.style.color = "#64748b";
+
+    try {
+
+        const response = await fetch(
+            "/api/data?year=" + encodeURIComponent(year)
+        );
+
+        if (!response.ok) {
+            throw new Error("資料讀取失敗");
+        }
+
+        const data = await response.json();
+
+        if (data.length === 0) {
+            message.textContent = "這個年份沒有資料可以比較。";
+            return;
+        }
+
+        const countries = data.map(item => item.country);
+        const rates = data.map(item => Number(item.usage_rate));
+
+        const ctx = document.getElementById("compare-chart");
+
+        if (compareChart) {
+            compareChart.destroy();
+        }
+
+        compareChart = new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: countries,
+                datasets: [{
+                    label: "網路使用率（%）",
+                    data: rates,
+                    backgroundColor: "#60a5fa",
+                    borderColor: "#2563eb",
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: "網路使用率（%）"
+                        }
+                    }
+                }
+            }
+        });
+
+        message.textContent = `成功取得 ${data.length} 個國家／地區的資料。`;
+        message.style.color = "green";
+
+    } catch (error) {
+        message.textContent = "比較失敗：" + error.message;
+        message.style.color = "red";
+    }
+
+});
+    
 // 網頁開啟時載入資料
 loadData();
 
