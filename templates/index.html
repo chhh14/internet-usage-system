@@ -282,6 +282,40 @@
 
     <canvas id="compare-chart"></canvas>
 </div>
+
+<!-- 網路使用率排名 -->
+<div class="card">
+    <h2>網路使用率排名</h2>
+
+    <div class="form-group">
+        <label for="ranking-year">選擇排名年份</label>
+        <input type="number"
+               id="ranking-year"
+               min="1900"
+               max="2100"
+               placeholder="例如：2024">
+    </div>
+
+    <button type="button" id="ranking-button">
+        查看排名
+    </button>
+
+    <p id="ranking-message"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>排名</th>
+                <th>國家／地區</th>
+                <th>年份</th>
+                <th>網路使用率</th>
+            </tr>
+        </thead>
+
+        <tbody id="ranking-table"></tbody>
+    </table>
+</div>
+    
     <!-- 資料列表 -->
     <div class="card">
         <h2>網路使用率資料</h2>
