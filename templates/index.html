@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>使用網路的人口比例管理系統</title>
+<title>網路使用率管理平台</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
@@ -14,59 +14,63 @@
 
 body {
     margin: 0;
-    font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
-    background: #f4f7fb;
-    color: #26364a;
+    font-family: "Microsoft JhengHei", Arial, sans-serif;
+    background: #f4f7f5;
+    color: #263b33;
 }
 
-/* 頂部導覽列 */
 header {
-    background: #173653;
+    background: #174c3b;
     color: white;
-    padding: 18px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
+    padding: 22px 35px;
 }
 
-.logo {
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 1px;
+.header-content {
+    max-width: 1250px;
+    margin: auto;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    margin: 7px 0 0;
+    color: #c6ded3;
+    font-size: 13px;
 }
 
 nav {
+    background: white;
+    padding: 0 25px;
     display: flex;
-    gap: 8px;
+    justify-content: center;
     flex-wrap: wrap;
+    border-bottom: 1px solid #e0e9e4;
 }
 
 nav button {
-    background: transparent;
-    color: #dce8f5;
     border: none;
-    padding: 10px 15px;
-    border-radius: 8px;
-    cursor: pointer;
+    background: transparent;
+    padding: 19px 20px;
+    color: #62766c;
     font-size: 14px;
-    margin: 0;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
 }
 
 nav button:hover,
 nav button.active {
-    background: #2c587b;
-    color: white;
-    transform: none;
-    box-shadow: none;
+    color: #168568;
+    border-bottom-color: #168568;
+    font-weight: bold;
 }
 
-/* 主要內容 */
-.container {
-    max-width: 1150px;
-    margin: 45px auto;
-    padding: 0 24px;
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 22px;
 }
 
 .page {
@@ -78,173 +82,182 @@ nav button.active {
 }
 
 .page-title {
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
 
-.page-title h1 {
-    font-size: 28px;
-    color: #173653;
-    margin: 0 0 10px;
+.page-title h2 {
+    margin: 0 0 8px;
+    font-size: 25px;
+    color: #174c3b;
 }
 
 .page-title p {
-    color: #718096;
     margin: 0;
-    line-height: 1.7;
+    color: #83938b;
+    font-size: 14px;
 }
 
-/* 首頁 */
-.hero {
-    background: linear-gradient(135deg, #173653, #28658a);
+.welcome {
+    background: #174c3b;
     color: white;
-    padding: 55px 45px;
-    border-radius: 18px;
-    margin-bottom: 30px;
-}
-
-.hero h1 {
-    font-size: 32px;
-    margin: 0 0 16px;
-}
-
-.hero p {
-    color: #dce8f5;
-    line-height: 1.9;
-    max-width: 650px;
-}
-
-.hero-label {
-    color: #8bd5d0;
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-}
-
-.home-info {
-    background: white;
-    border: 1px solid #e5ebf2;
-    border-radius: 14px;
-    padding: 28px;
-    line-height: 1.9;
-}
-
-.home-info h2 {
-    color: #173653;
-    margin-top: 0;
-}
-
-/* 卡片 */
-.card {
-    background: white;
-    border: 1px solid #e5ebf2;
+    padding: 38px;
     border-radius: 15px;
-    padding: 28px;
-    margin-bottom: 24px;
-    box-shadow: 0 4px 18px rgba(30, 55, 80, 0.04);
+    margin-bottom: 25px;
 }
 
-.card h2 {
-    font-size: 20px;
-    color: #214b6c;
-    margin: 0 0 24px;
+.welcome h2 {
+    font-size: 29px;
+    margin: 0 0 12px;
 }
 
-/* 表單 */
-.form-grid {
+.welcome p {
+    color: #d0e5da;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.stats {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 22px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
 }
 
-.form-group {
-    margin-bottom: 18px;
-}
-
-label {
-    display: block;
-    margin-bottom: 9px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #40516b;
-}
-
-input {
-    width: 100%;
-    padding: 13px 14px;
-    border: 1px solid #dce4ed;
-    border-radius: 9px;
-    background: #f9fbfd;
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #3285b7;
+.stat-card,
+.function-card,
+.panel {
     background: white;
-    box-shadow: 0 0 0 3px rgba(50, 133, 183, 0.1);
+    border: 1px solid #e5ece7;
+    border-radius: 13px;
+    padding: 23px;
 }
 
-/* 按鈕 */
-button {
-    background: #2879aa;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
+.stat-card small {
+    color: #82938a;
+}
+
+.stat-card h3 {
+    color: #168568;
+    font-size: 28px;
+    margin: 12px 0 0;
+}
+
+.function-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.function-card {
     cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    margin: 4px 5px 4px 0;
     transition: 0.2s;
 }
 
-button:hover {
-    background: #1d5f89;
-    transform: translateY(-1px);
+.function-card:hover {
+    transform: translateY(-3px);
+    border-color: #80bba6;
 }
 
-button:disabled {
-    background: #a5b4c8;
-    cursor: not-allowed;
-    transform: none;
+.function-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
 }
 
-.secondary-button {
-    background: #718096;
+.function-card h3 {
+    margin: 0 0 8px;
+    color: #174c3b;
 }
 
-.secondary-button:hover {
-    background: #526176;
+.function-card p {
+    margin: 0;
+    color: #87958e;
+    font-size: 13px;
 }
 
-.edit-button {
-    background: #0f9385;
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
 }
 
-.edit-button:hover {
-    background: #08766c;
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-.delete-button {
-    background: #dc5555;
-}
-
-.delete-button:hover {
-    background: #b93636;
-}
-
-.cancel-button {
-    background: #718096;
-}
-
-/* 訊息 */
-.message {
-    color: #64748b;
+.form-group label {
     font-size: 14px;
-    margin-top: 14px;
+    font-weight: bold;
 }
 
-/* 表格 */
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce6df;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #168568;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: #168568;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #116c54;
+}
+
+.btn-danger {
+    background: #c94c4c;
+    color: white;
+}
+
+.btn-light {
+    background: #eaf3ee;
+    color: #17694f;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.search-area {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.search-area input {
+    flex: 1;
+    min-width: 150px;
+}
+
 .table-wrap {
     overflow-x: auto;
 }
@@ -252,99 +265,88 @@ button:disabled {
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 18px;
-    min-width: 600px;
-}
-
-th, td {
-    padding: 14px 12px;
-    border-bottom: 1px solid #e9eef5;
-    text-align: center;
+    background: white;
     font-size: 14px;
 }
 
 th {
-    background: #edf4f9;
-    color: #244b6c;
+    background: #edf5f0;
+    color: #315b48;
+    padding: 15px 12px;
+    text-align: left;
+    white-space: nowrap;
 }
 
 td {
-    color: #46566d;
+    padding: 14px 12px;
+    border-bottom: 1px solid #edf0ed;
 }
 
-tbody tr:hover {
-    background: #f5f9fc;
+tr:hover td {
+    background: #f8fbf9;
 }
 
-.rate {
-    color: #2879aa;
-    font-weight: 700;
+.status {
+    color: #168568;
+    background: #e7f5ed;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
 }
 
-/* 修改區 */
-#edit-card[hidden] {
-    display: none;
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #168568;
 }
 
-/* 圖表 */
-.chart-area {
-    width: 100%;
-    min-height: 300px;
+.chart-box {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #e5ece7;
     margin-top: 20px;
+    min-height: 350px;
 }
 
-/* 頁尾 */
+.chart-box canvas {
+    max-height: 350px;
+}
+
 footer {
     text-align: center;
-    color: #8a98a9;
-    font-size: 13px;
-    padding: 25px;
-    border-top: 1px solid #e5ebf2;
-    margin-top: 60px;
+    color: #9aa79f;
+    padding: 30px;
+    font-size: 12px;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 750px) {
     header {
-        padding: 16px 18px;
-    }
-
-    .logo {
-        font-size: 17px;
+        padding: 20px;
     }
 
     nav {
-        width: 100%;
+        padding: 0 5px;
     }
 
     nav button {
-        padding: 9px 10px;
-        font-size: 13px;
+        padding: 14px 10px;
+        font-size: 12px;
     }
 
-    .container {
-        margin: 28px auto;
-        padding: 0 14px;
-    }
-
-    .hero {
-        padding: 35px 24px;
-    }
-
-    .hero h1 {
-        font-size: 25px;
-    }
-
-    .page-title h1 {
-        font-size: 23px;
-    }
-
-    .card {
-        padding: 20px 16px;
-    }
-
+    .stats,
+    .function-grid,
     .form-grid {
         grid-template-columns: 1fr;
-        gap: 0;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    main {
+        margin-top: 22px;
+        padding: 0 14px;
     }
 }
 </style>
@@ -353,699 +355,659 @@ footer {
 <body>
 
 <header>
-    <div class="logo">🌐 網路使用率管理系統</div>
-
-    <nav>
-        <button class="active" data-page="home">首頁</button>
-        <button data-page="add">新增資料</button>
-        <button data-page="query">資料查詢</button>
-        <button data-page="compare">使用率比較</button>
-        <button data-page="ranking">網路使用率排名</button>
-    </nav>
+    <div class="header-content">
+        <h1>Internet Data</h1>
+        <p>亞洲國家與地區網路使用率資料管理平台</p>
+    </div>
 </header>
 
-<div class="container">
+<nav>
+    <button class="active" onclick="showPage('home',this)">首頁</button>
+    <button onclick="showPage('add',this)">新增資料</button>
+    <button onclick="showPage('query',this)">資料查詢</button>
+    <button onclick="showPage('edit',this)">修改資料</button>
+    <button onclick="showPage('delete',this)">刪除資料</button>
+    <button onclick="showPage('analysis',this)">使用率分析</button>
+</nav>
 
-    <!-- 首頁 -->
-    <section id="home" class="page active">
-        <div class="hero">
-            <div class="hero-label">INTERNET USAGE DATA SYSTEM</div>
-            <h1>亞洲國家與地區<br>網路使用率資料管理</h1>
-            <p>
-                本系統提供網路使用率資料的新增、查詢、修改與刪除，
-                並透過統計圖表及排名功能，協助使用者了解不同國家與地區的網路使用情形。
-            </p>
+<main>
+
+<!-- 首頁 -->
+<section id="home" class="page active">
+
+    <div class="welcome">
+        <h2>數據管理中心</h2>
+        <p>
+            歡迎使用網路使用率管理系統。<br>
+            在這裡可以管理各國網路使用率資料，
+            並透過圖表了解不同國家與地區的網路使用情形。
+        </p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <small>資料總筆數</small>
+            <h3 id="totalCount">--</h3>
+        </div>
+        <div class="stat-card">
+            <small>國家與地區數量</small>
+            <h3 id="countryCount">--</h3>
+        </div>
+        <div class="stat-card">
+            <small>平均網路使用率</small>
+            <h3 id="averageRate">--</h3>
+        </div>
+    </div>
+
+    <div class="page-title">
+        <h2>系統功能</h2>
+        <p>請選擇想使用的功能</p>
+    </div>
+
+    <div class="function-grid">
+        <div class="function-card" onclick="showPage('add')">
+            <div class="function-icon">➕</div>
+            <h3>新增資料</h3>
+            <p>建立新的國家網路使用率紀錄</p>
         </div>
 
-        <div class="home-info">
-            <h2>歡迎使用本系統</h2>
-            <p>
-                請透過上方導覽選單選擇需要使用的功能。
-                系統將依照您的選擇顯示對應的操作畫面，
-                讓資料管理與統計分析更加方便。
-            </p>
-            <p>
-                <strong>系統功能：</strong><br>
-                資料新增與管理、國家資料查詢、網路使用率比較、
-                各國網路使用率排名。
-            </p>
-        </div>
-    </section>
-
-    <!-- 新增資料 -->
-    <section id="add" class="page">
-        <div class="page-title">
-            <h1>新增資料</h1>
-            <p>輸入國家或地區的網路使用率資料。</p>
+        <div class="function-card" onclick="showPage('query')">
+            <div class="function-icon">🔍</div>
+            <h3>資料查詢</h3>
+            <p>搜尋並查看資料庫中的紀錄</p>
         </div>
 
-        <div class="card">
-            <h2>新增網路使用率資料</h2>
-
-            <form id="add-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="country">國家／地區</label>
-                        <input type="text" id="country"
-                               placeholder="例如：日本" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="year">年份</label>
-                        <input type="number" id="year"
-                               min="1900" max="2100"
-                               placeholder="例如：2025" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="usage_rate">網路使用率（%）</label>
-                        <input type="number" id="usage_rate"
-                               min="0" max="100" step="0.1"
-                               placeholder="例如：90.3" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="data_source">資料來源</label>
-                        <input type="text" id="data_source"
-                               placeholder="例如：數位發展部" required>
-                    </div>
-                </div>
-
-                <button type="submit" id="submit-button">新增資料</button>
-                <p id="form-message" class="message"></p>
-            </form>
-        </div>
-    </section>
-
-    <!-- 資料查詢 -->
-    <section id="query" class="page">
-        <div class="page-title">
-            <h1>資料查詢</h1>
-            <p>依照國家或年份查詢網路使用率資料。</p>
+        <div class="function-card" onclick="showPage('edit')">
+            <div class="function-icon">✏️</div>
+            <h3>修改資料</h3>
+            <p>更新已經建立的資料內容</p>
         </div>
 
-        <div class="card">
-            <h2>查詢條件</h2>
+        <div class="function-card" onclick="showPage('delete')">
+            <div class="function-icon">🗑️</div>
+            <h3>刪除資料</h3>
+            <p>刪除不需要的資料紀錄</p>
+        </div>
 
+        <div class="function-card" onclick="showPage('analysis')">
+            <div class="function-icon">📊</div>
+            <h3>使用率分析</h3>
+            <p>查看國家比較圖表與使用率排名</p>
+        </div>
+    </div>
+</section>
+
+<!-- 新增資料 -->
+<section id="add" class="page">
+    <div class="page-title">
+        <h2>新增資料</h2>
+        <p>輸入資料，新增一筆網路使用率紀錄。</p>
+    </div>
+
+    <div class="panel">
+        <form id="addForm">
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="search-country">國家／地區</label>
-                    <input type="text" id="search-country"
-                           placeholder="例如：日本">
+                    <label>國家或地區</label>
+                    <input id="addCountry" required placeholder="例如：日本">
                 </div>
 
                 <div class="form-group">
-                    <label for="search-year">年份</label>
-                    <input type="number" id="search-year"
-                           min="1900" max="2100"
-                           placeholder="例如：2024">
+                    <label>年份</label>
+                    <input id="addYear" type="number" min="1900" max="2100" required placeholder="例如：2025">
+                </div>
+
+                <div class="form-group">
+                    <label>網路使用率（%）</label>
+                    <input id="addRate" type="number" min="0" max="100" step="0.01" required placeholder="例如：90.3">
+                </div>
+
+                <div class="form-group">
+                    <label>資料來源</label>
+                    <input id="addSource" required placeholder="例如：數位發展部">
                 </div>
             </div>
 
-            <button type="button" id="search-button">查詢資料</button>
-            <button type="button" id="show-all-button"
-                    class="secondary-button">顯示全部</button>
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">新增資料</button>
+                <button class="btn btn-light" type="reset">清除內容</button>
+            </div>
+        </form>
+        <div id="addMessage" class="message"></div>
+    </div>
+</section>
 
-            <p id="search-message" class="message"></p>
+<!-- 資料查詢 -->
+<section id="query" class="page">
+    <div class="page-title">
+        <h2>資料查詢</h2>
+        <p>依照國家或年份搜尋資料。</p>
+    </div>
+
+    <div class="panel">
+        <div class="search-area">
+            <input id="searchCountry" placeholder="輸入國家名稱">
+            <input id="searchYear" type="number" placeholder="輸入年份">
+            <button class="btn btn-primary" onclick="searchData()">搜尋</button>
+            <button class="btn btn-light" onclick="loadData()">顯示全部</button>
         </div>
 
-        <div class="card" id="edit-card" hidden>
-            <h2>修改網路使用率資料</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>編號</th>
+                        <th>國家</th>
+                        <th>年份</th>
+                        <th>網路使用率</th>
+                        <th>資料來源</th>
+                    </tr>
+                </thead>
+                <tbody id="queryTable">
+                    <tr><td colspan="5">請載入資料</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="queryMessage" class="message"></div>
+    </div>
+</section>
 
-            <form id="edit-form">
-                <input type="hidden" id="edit-id">
+<!-- 修改資料 -->
+<section id="edit" class="page">
+    <div class="page-title">
+        <h2>修改資料</h2>
+        <p>選擇資料紀錄，再修改需要更新的內容。</p>
+    </div>
 
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="edit-country">國家／地區</label>
-                        <input type="text" id="edit-country" required>
-                    </div>
+    <div class="panel">
+        <div class="form-group">
+            <label>選擇要修改的資料</label>
+            <select id="editSelect">
+                <option value="">請先載入資料</option>
+            </select>
+        </div>
 
-                    <div class="form-group">
-                        <label for="edit-year">年份</label>
-                        <input type="number" id="edit-year"
-                               min="1900" max="2100" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="edit-rate">網路使用率（%）</label>
-                        <input type="number" id="edit-rate"
-                               min="0" max="100" step="0.1" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="edit-source">資料來源</label>
-                        <input type="text" id="edit-source" required>
-                    </div>
+        <form id="editForm" style="margin-top:22px;">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>國家或地區</label>
+                    <input id="editCountry" required>
                 </div>
 
-                <button type="submit" id="save-edit-button">儲存修改</button>
-                <button type="button" id="cancel-edit-button"
-                        class="cancel-button">取消</button>
+                <div class="form-group">
+                    <label>年份</label>
+                    <input id="editYear" type="number" min="1900" max="2100" required>
+                </div>
 
-                <p id="edit-message" class="message"></p>
-            </form>
-        </div>
+                <div class="form-group">
+                    <label>網路使用率（%）</label>
+                    <input id="editRate" type="number" min="0" max="100" step="0.01" required>
+                </div>
 
-        <div class="card">
-            <h2>網路使用率資料列表</h2>
-            <p id="message" class="message">請選擇查詢條件或顯示全部資料。</p>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>編號</th>
-                            <th>國家／地區</th>
-                            <th>年份</th>
-                            <th>網路使用率</th>
-                            <th>資料來源</th>
-                            <th>操作</th>
-                        </tr>
-                    </thead>
-                    <tbody id="data-table"></tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- 使用率比較 -->
-    <section id="compare" class="page">
-        <div class="page-title">
-            <h1>使用率比較</h1>
-            <p>透過長條圖比較不同國家或地區的網路使用率。</p>
-        </div>
-
-        <div class="card">
-            <h2>國家網路使用率比較</h2>
-
-            <div class="form-group">
-                <label for="compare-year">選擇比較年份</label>
-                <input type="number" id="compare-year"
-                       min="1900" max="2100"
-                       placeholder="例如：2024">
+                <div class="form-group">
+                    <label>資料來源</label>
+                    <input id="editSource" required>
+                </div>
             </div>
 
-            <button type="button" id="compare-button">開始比較</button>
-            <p id="compare-message" class="message"></p>
-
-            <div class="chart-area">
-                <canvas id="compare-chart"></canvas>
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">儲存修改</button>
             </div>
+        </form>
+        <div id="editMessage" class="message"></div>
+    </div>
+</section>
+
+<!-- 刪除資料 -->
+<section id="delete" class="page">
+    <div class="page-title">
+        <h2>刪除資料</h2>
+        <p>選擇要刪除的紀錄，確認後即可刪除。</p>
+    </div>
+
+    <div class="panel">
+        <div class="form-group">
+            <label>選擇要刪除的資料</label>
+            <select id="deleteSelect">
+                <option value="">請先載入資料</option>
+            </select>
         </div>
-    </section>
 
-    <!-- 排名 -->
-    <section id="ranking" class="page">
-        <div class="page-title">
-            <h1>網路使用率排名</h1>
-            <p>依照網路使用率由高至低排列各國資料。</p>
+        <div id="deletePreview" class="message"></div>
+
+        <div class="actions">
+            <button class="btn btn-danger" onclick="deleteData()">確認刪除</button>
         </div>
 
-        <div class="card">
-            <h2>排名查詢</h2>
+        <div id="deleteMessage" class="message"></div>
+    </div>
+</section>
 
-            <div class="form-group">
-                <label for="ranking-year">選擇排名年份</label>
-                <input type="number" id="ranking-year"
-                       min="1900" max="2100"
-                       placeholder="例如：2024">
-            </div>
+<!-- 使用率分析 -->
+<section id="analysis" class="page">
+    <div class="page-title">
+        <h2>使用率分析</h2>
+        <p>透過圖表比較各國網路使用率，並查看排名。</p>
+    </div>
 
-            <button type="button" id="ranking-button">查看排名</button>
-            <p id="ranking-message" class="message"></p>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>排名</th>
-                            <th>國家／地區</th>
-                            <th>年份</th>
-                            <th>網路使用率</th>
-                        </tr>
-                    </thead>
-                    <tbody id="ranking-table"></tbody>
-                </table>
-            </div>
+    <div class="panel">
+        <h3>各國網路使用率比較</h3>
+        <p style="color:#82938a;font-size:13px;">
+            以下圖表依資料庫中現有的資料顯示。
+        </p>
+        <div class="chart-box">
+            <canvas id="usageChart"></canvas>
         </div>
-    </section>
+    </div>
 
-</div>
+    <div class="panel" style="margin-top:22px;">
+        <h3>網路使用率排名</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>排名</th>
+                        <th>國家</th>
+                        <th>年份</th>
+                        <th>網路使用率</th>
+                    </tr>
+                </thead>
+                <tbody id="rankingTable">
+                    <tr><td colspan="4">尚無資料</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+</main>
 
 <footer>
-    使用網路的人口比例管理系統｜亞洲國家與地區網路使用率資料管理
+    網路使用率管理系統｜亞洲國家與地區網路使用率資料管理
 </footer>
 
 <script>
-// 導覽選單切換
-const navButtons = document.querySelectorAll("nav button");
-const pages = document.querySelectorAll(".page");
+let allData = [];
+let usageChart = null;
+let currentEditId = null;
 
-function showPage(pageId) {
-    pages.forEach(page => {
-        page.classList.toggle("active", page.id === pageId);
+// 頁面切換
+function showPage(pageId, button) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
     });
 
-    navButtons.forEach(button => {
-        button.classList.toggle(
-            "active",
-            button.dataset.page === pageId
-        );
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("active");
     });
 
-    if (pageId === "query") {
-        loadData();
+    if (button) {
+        button.classList.add("active");
+    } else {
+        const buttons = document.querySelectorAll("nav button");
+        const pageOrder = ["home", "add", "query", "edit", "delete", "analysis"];
+        buttons[pageOrder.indexOf(pageId)]?.classList.add("active");
+    }
+
+    if (pageId === "query") loadData();
+    if (pageId === "edit") loadEditOptions();
+    if (pageId === "delete") loadDeleteOptions();
+    if (pageId === "analysis") loadAnalysis();
+}
+
+// 取得全部資料
+async function fetchData() {
+    const response = await fetch("/api/data");
+
+    if (!response.ok) {
+        throw new Error("無法取得資料，請確認網站與資料庫連線。");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+        throw new Error(data.error || "資料格式不正確。");
+    }
+
+    allData = data;
+    return data;
+}
+
+// 首頁統計
+async function loadHomeStats() {
+    try {
+        const data = await fetchData();
+
+        const countries = new Set(data.map(item => item.country));
+        const average = data.length
+            ? data.reduce((sum, item) => sum + Number(item.usage_rate), 0) / data.length
+            : 0;
+
+        document.getElementById("totalCount").textContent = data.length;
+        document.getElementById("countryCount").textContent = countries.size;
+        document.getElementById("averageRate").textContent =
+            data.length ? average.toFixed(2) + "%" : "0%";
+    } catch (error) {
+        document.getElementById("totalCount").textContent = "--";
+        document.getElementById("countryCount").textContent = "--";
+        document.getElementById("averageRate").textContent = "--";
     }
 }
 
-navButtons.forEach(button => {
-    button.addEventListener("click", function() {
-        showPage(this.dataset.page);
-    });
-});
-
-
-// 載入資料
-async function loadData(country = "", year = "") {
-    const message = document.getElementById("message");
-    const table = document.getElementById("data-table");
-
-    message.textContent = "正在載入資料...";
-    table.innerHTML = "";
+// 資料查詢
+async function loadData() {
+    const tbody = document.getElementById("queryTable");
+    tbody.innerHTML = '<tr><td colspan="5">資料載入中...</td></tr>';
 
     try {
-        const params = new URLSearchParams();
+        const data = await fetchData();
+        renderQueryTable(data);
+        document.getElementById("queryMessage").textContent =
+            "目前共有 " + data.length + " 筆資料。";
+    } catch (error) {
+        tbody.innerHTML = '<tr><td colspan="5">資料載入失敗</td></tr>';
+        document.getElementById("queryMessage").textContent = error.message;
+    }
+}
 
-        if (country) params.append("country", country);
-        if (year) params.append("year", year);
+function renderQueryTable(data) {
+    const tbody = document.getElementById("queryTable");
 
+    if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="5">查無資料</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = data.map(item => `
+        <tr>
+            <td>${escapeHTML(item.id)}</td>
+            <td>${escapeHTML(item.country)}</td>
+            <td>${escapeHTML(item.year)}</td>
+            <td><span class="status">${escapeHTML(item.usage_rate)}%</span></td>
+            <td>${escapeHTML(item.data_source)}</td>
+        </tr>
+    `).join("");
+}
+
+async function searchData() {
+    const country = document.getElementById("searchCountry").value.trim();
+    const year = document.getElementById("searchYear").value.trim();
+
+    const params = new URLSearchParams();
+    if (country) params.set("country", country);
+    if (year) params.set("year", year);
+
+    const tbody = document.getElementById("queryTable");
+    tbody.innerHTML = '<tr><td colspan="5">搜尋中...</td></tr>';
+
+    try {
         const response = await fetch("/api/data?" + params.toString());
 
-        if (!response.ok) {
-            throw new Error("資料讀取失敗");
-        }
+        if (!response.ok) throw new Error("搜尋失敗");
 
         const data = await response.json();
+        if (!Array.isArray(data)) throw new Error(data.error || "資料格式不正確");
 
-        data.forEach(item => {
-            const tr = document.createElement("tr");
-
-            [
-                item.id,
-                item.country,
-                item.year,
-                item.usage_rate + "%",
-                item.data_source
-            ].forEach((value, index) => {
-                const td = document.createElement("td");
-                td.textContent = value ?? "";
-
-                if (index === 3) td.className = "rate";
-
-                tr.appendChild(td);
-            });
-
-            const actionTd = document.createElement("td");
-
-            const editButton = document.createElement("button");
-            editButton.textContent = "修改";
-            editButton.className = "edit-button";
-            editButton.addEventListener("click", function() {
-                openEditForm(item);
-            });
-
-            const deleteButton = document.createElement("button");
-            deleteButton.textContent = "刪除";
-            deleteButton.className = "delete-button";
-
-            deleteButton.addEventListener("click", async function() {
-                const confirmed = confirm(
-                    `確定要刪除「${item.country}」${item.year} 年的資料嗎？`
-                );
-
-                if (!confirmed) return;
-
-                deleteButton.disabled = true;
-                deleteButton.textContent = "刪除中...";
-
-                try {
-                    const response = await fetch(`/api/data/${item.id}`, {
-                        method: "DELETE"
-                    });
-
-                    const result = await response.json();
-
-                    if (!response.ok) {
-                        throw new Error(result.error || "刪除失敗");
-                    }
-
-                    alert("刪除成功！");
-
-                    await loadData(
-                        document.getElementById("search-country").value.trim(),
-                        document.getElementById("search-year").value.trim()
-                    );
-                } catch (error) {
-                    alert("刪除失敗：" + error.message);
-                    deleteButton.disabled = false;
-                    deleteButton.textContent = "刪除";
-                }
-            });
-
-            actionTd.appendChild(editButton);
-            actionTd.appendChild(deleteButton);
-            tr.appendChild(actionTd);
-            table.appendChild(tr);
-        });
-
-        message.textContent = data.length > 0
-            ? `目前顯示 ${data.length} 筆資料`
-            : "找不到符合條件的資料。";
-
+        renderQueryTable(data);
+        document.getElementById("queryMessage").textContent =
+            "搜尋結果：" + data.length + " 筆資料。";
     } catch (error) {
-        message.textContent = "資料載入失敗，請稍後再試。";
+        tbody.innerHTML = '<tr><td colspan="5">搜尋失敗</td></tr>';
+        document.getElementById("queryMessage").textContent = error.message;
     }
 }
-
-
-// 開啟修改表單
-function openEditForm(item) {
-    document.getElementById("edit-id").value = item.id;
-    document.getElementById("edit-country").value = item.country;
-    document.getElementById("edit-year").value = item.year;
-    document.getElementById("edit-rate").value = item.usage_rate;
-    document.getElementById("edit-source").value = item.data_source || "";
-
-    document.getElementById("edit-message").textContent = "";
-
-    const editCard = document.getElementById("edit-card");
-    editCard.hidden = false;
-
-    editCard.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
-
-
-// 取消修改
-document.getElementById("cancel-edit-button").addEventListener("click", function() {
-    document.getElementById("edit-card").hidden = true;
-});
-
-
-// 儲存修改
-document.getElementById("edit-form").addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const button = document.getElementById("save-edit-button");
-    const message = document.getElementById("edit-message");
-    const id = document.getElementById("edit-id").value;
-
-    const data = {
-        country: document.getElementById("edit-country").value.trim(),
-        year: Number(document.getElementById("edit-year").value),
-        usage_rate: Number(document.getElementById("edit-rate").value),
-        data_source: document.getElementById("edit-source").value.trim()
-    };
-
-    if (!data.country || !data.data_source ||
-        !Number.isInteger(data.year) ||
-        data.year < 1900 || data.year > 2100 ||
-        !Number.isFinite(data.usage_rate) ||
-        data.usage_rate < 0 || data.usage_rate > 100) {
-        message.textContent = "請確認輸入資料正確。";
-        message.style.color = "red";
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "儲存中...";
-
-    try {
-        const response = await fetch(`/api/data/${id}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error || "修改失敗");
-        }
-
-        message.textContent = "修改成功！資料已更新。";
-        message.style.color = "green";
-
-        await loadData(
-            document.getElementById("search-country").value.trim(),
-            document.getElementById("search-year").value.trim()
-        );
-
-        document.getElementById("edit-card").hidden = true;
-
-    } catch (error) {
-        message.textContent = "修改失敗：" + error.message;
-        message.style.color = "red";
-    } finally {
-        button.disabled = false;
-        button.textContent = "儲存修改";
-    }
-});
-
-
-// 查詢資料
-document.getElementById("search-button").addEventListener("click", async function() {
-    const country = document.getElementById("search-country").value.trim();
-    const year = document.getElementById("search-year").value.trim();
-    const message = document.getElementById("search-message");
-
-    if (year && (!Number.isInteger(Number(year)) ||
-        Number(year) < 1900 || Number(year) > 2100)) {
-        message.textContent = "請輸入正確的年份。";
-        message.style.color = "red";
-        return;
-    }
-
-    message.textContent = "正在查詢...";
-    message.style.color = "#64748b";
-
-    await loadData(country, year);
-
-    message.textContent = "查詢完成。";
-    message.style.color = "green";
-});
-
-
-// 顯示全部
-document.getElementById("show-all-button").addEventListener("click", function() {
-    document.getElementById("search-country").value = "";
-    document.getElementById("search-year").value = "";
-    document.getElementById("search-message").textContent = "";
-    document.getElementById("edit-card").hidden = true;
-
-    loadData();
-});
-
 
 // 新增資料
-document.getElementById("add-form").addEventListener("submit", async function(event) {
+document.getElementById("addForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const button = document.getElementById("submit-button");
-    const message = document.getElementById("form-message");
-
-    const data = {
-        country: document.getElementById("country").value.trim(),
-        year: Number(document.getElementById("year").value),
-        usage_rate: Number(document.getElementById("usage_rate").value),
-        data_source: document.getElementById("data_source").value.trim()
+    const payload = {
+        country: document.getElementById("addCountry").value.trim(),
+        year: Number(document.getElementById("addYear").value),
+        usage_rate: Number(document.getElementById("addRate").value),
+        data_source: document.getElementById("addSource").value.trim()
     };
 
-    if (!data.country || !data.data_source ||
-        !Number.isInteger(data.year) ||
-        data.year < 1900 || data.year > 2100 ||
-        !Number.isFinite(data.usage_rate) ||
-        data.usage_rate < 0 || data.usage_rate > 100) {
-        message.textContent = "請確認所有資料都正確填寫。";
-        message.style.color = "red";
-        return;
-    }
-
-    button.disabled = true;
-    button.textContent = "新增中...";
+    const message = document.getElementById("addMessage");
 
     try {
         const response = await fetch("/api/data", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(payload)
         });
 
         const result = await response.json();
 
-        if (!response.ok) {
+        if (!response.ok || result.error) {
             throw new Error(result.error || "新增失敗");
         }
 
-        message.textContent = "新增成功！資料已儲存。";
-        message.style.color = "green";
-
-        document.getElementById("add-form").reset();
-
+        message.textContent = "新增成功！";
+        this.reset();
+        loadHomeStats();
     } catch (error) {
-        message.textContent = "新增失敗：" + error.message;
-        message.style.color = "red";
-    } finally {
-        button.disabled = false;
-        button.textContent = "新增資料";
+        message.textContent = error.message;
     }
 });
 
+// 修改資料選單
+async function loadEditOptions() {
+    const select = document.getElementById("editSelect");
+    select.innerHTML = '<option value="">資料載入中...</option>';
 
-// 國家網路使用率比較
-let compareChart = null;
+    try {
+        await fetchData();
 
-document.getElementById("compare-button").addEventListener("click", async function() {
-    const year = document.getElementById("compare-year").value;
-    const message = document.getElementById("compare-message");
+        select.innerHTML = '<option value="">請選擇資料</option>' +
+            allData.map(item => `
+                <option value="${escapeHTML(item.id)}">
+                    ${escapeHTML(item.country)}｜${escapeHTML(item.year)}｜${escapeHTML(item.usage_rate)}%
+                </option>
+            `).join("");
+    } catch (error) {
+        select.innerHTML = '<option value="">資料載入失敗</option>';
+        document.getElementById("editMessage").textContent = error.message;
+    }
+}
 
-    if (!year || !Number.isInteger(Number(year)) ||
-        Number(year) < 1900 || Number(year) > 2100) {
-        message.textContent = "請輸入正確的比較年份。";
-        message.style.color = "red";
+document.getElementById("editSelect").addEventListener("change", function() {
+    const item = allData.find(row => String(row.id) === this.value);
+    currentEditId = item ? item.id : null;
+
+    if (!item) return;
+
+    document.getElementById("editCountry").value = item.country;
+    document.getElementById("editYear").value = item.year;
+    document.getElementById("editRate").value = item.usage_rate;
+    document.getElementById("editSource").value = item.data_source || "";
+    document.getElementById("editMessage").textContent = "";
+});
+
+// 儲存修改
+document.getElementById("editForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (currentEditId === null) {
+        document.getElementById("editMessage").textContent = "請先選擇要修改的資料。";
         return;
     }
 
-    message.textContent = "正在取得比較資料...";
-    message.style.color = "#64748b";
+    const payload = {
+        country: document.getElementById("editCountry").value.trim(),
+        year: Number(document.getElementById("editYear").value),
+        usage_rate: Number(document.getElementById("editRate").value),
+        data_source: document.getElementById("editSource").value.trim()
+    };
 
     try {
-        const response = await fetch(
-            "/api/data?year=" + encodeURIComponent(year)
-        );
+        const response = await fetch("/api/data/" + encodeURIComponent(currentEditId), {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(payload)
+        });
 
-        if (!response.ok) throw new Error("資料讀取失敗");
+        const result = await response.json();
 
-        const data = await response.json();
-
-        if (data.length === 0) {
-            message.textContent = "這個年份沒有資料可以比較。";
-            return;
+        if (!response.ok || result.error) {
+            throw new Error(result.error || "修改失敗");
         }
 
-        const countries = data.map(item => item.country);
-        const rates = data.map(item => Number(item.usage_rate));
-        const ctx = document.getElementById("compare-chart");
+        document.getElementById("editMessage").textContent = "修改成功！";
+        await loadEditOptions();
+        loadHomeStats();
+    } catch (error) {
+        document.getElementById("editMessage").textContent = error.message;
+    }
+});
 
-        if (compareChart) compareChart.destroy();
+// 刪除資料選單
+async function loadDeleteOptions() {
+    const select = document.getElementById("deleteSelect");
+    select.innerHTML = '<option value="">資料載入中...</option>';
 
-        compareChart = new Chart(ctx, {
+    try {
+        await fetchData();
+
+        select.innerHTML = '<option value="">請選擇資料</option>' +
+            allData.map(item => `
+                <option value="${escapeHTML(item.id)}">
+                    ${escapeHTML(item.country)}｜${escapeHTML(item.year)}｜${escapeHTML(item.usage_rate)}%
+                </option>
+            `).join("");
+    } catch (error) {
+        select.innerHTML = '<option value="">資料載入失敗</option>';
+        document.getElementById("deleteMessage").textContent = error.message;
+    }
+}
+
+document.getElementById("deleteSelect").addEventListener("change", function() {
+    const item = allData.find(row => String(row.id) === this.value);
+
+    document.getElementById("deletePreview").textContent = item
+        ? `選取資料：${item.country}，${item.year} 年，使用率 ${item.usage_rate}%`
+        : "";
+});
+
+// 刪除資料
+async function deleteData() {
+    const id = document.getElementById("deleteSelect").value;
+    const message = document.getElementById("deleteMessage");
+
+    if (!id) {
+        message.textContent = "請先選擇要刪除的資料。";
+        return;
+    }
+
+    const item = allData.find(row => String(row.id) === id);
+
+    if (!confirm(`確定要刪除「${item?.country || ""}」這筆資料嗎？此動作無法復原。`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/data/" + encodeURIComponent(id), {
+            method: "DELETE"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.error) {
+            throw new Error(result.error || "刪除失敗");
+        }
+
+        message.textContent = "刪除成功！";
+        document.getElementById("deletePreview").textContent = "";
+        await loadDeleteOptions();
+        loadHomeStats();
+    } catch (error) {
+        message.textContent = error.message;
+    }
+}
+
+// 使用率分析
+async function loadAnalysis() {
+    try {
+        const data = await fetchData();
+
+        const sorted = [...data].sort(
+            (a, b) => Number(b.usage_rate) - Number(a.usage_rate)
+        );
+
+        const ranking = document.getElementById("rankingTable");
+
+        if (!sorted.length) {
+            ranking.innerHTML = '<tr><td colspan="4">目前沒有資料</td></tr>';
+        } else {
+            ranking.innerHTML = sorted.map((item, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${escapeHTML(item.country)}</td>
+                    <td>${escapeHTML(item.year)}</td>
+                    <td><span class="status">${escapeHTML(item.usage_rate)}%</span></td>
+                </tr>
+            `).join("");
+        }
+
+        const labels = data.map(item => item.country + " (" + item.year + ")");
+        const values = data.map(item => Number(item.usage_rate));
+
+        const ctx = document.getElementById("usageChart");
+
+        if (usageChart) usageChart.destroy();
+
+        usageChart = new Chart(ctx, {
             type: "bar",
             data: {
-                labels: countries,
+                labels: labels,
                 datasets: [{
                     label: "網路使用率（%）",
-                    data: rates,
-                    backgroundColor: "#4b9bc4",
-                    borderColor: "#2879aa",
-                    borderWidth: 1,
+                    data: values,
+                    backgroundColor: "#55a98b",
                     borderRadius: 6
                 }]
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false,
+                maintainAspectRatio: true,
                 scales: {
                     y: {
                         beginAtZero: true,
                         max: 100,
                         title: {
                             display: true,
-                            text: "網路使用率（%）"
+                            text: "使用率（%）"
                         }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true
                     }
                 }
             }
         });
-
-        message.textContent = `成功取得 ${data.length} 個國家／地區的資料。`;
-        message.style.color = "green";
-
     } catch (error) {
-        message.textContent = "比較失敗：" + error.message;
-        message.style.color = "red";
+        document.getElementById("rankingTable").innerHTML =
+            '<tr><td colspan="4">資料載入失敗</td></tr>';
     }
-});
+}
 
+// 避免資料內容被當成 HTML 執行
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
 
-// 網路使用率排名
-document.getElementById("ranking-button").addEventListener("click", async function() {
-    const year = document.getElementById("ranking-year").value;
-    const message = document.getElementById("ranking-message");
-    const table = document.getElementById("ranking-table");
-
-    if (!year || !Number.isInteger(Number(year)) ||
-        Number(year) < 1900 || Number(year) > 2100) {
-        message.textContent = "請輸入正確的年份。";
-        message.style.color = "red";
-        return;
-    }
-
-    message.textContent = "正在計算排名...";
-    table.innerHTML = "";
-
-    try {
-        const response = await fetch(
-            "/api/data?year=" + encodeURIComponent(year)
-        );
-
-        if (!response.ok) throw new Error("資料讀取失敗");
-
-        const data = await response.json();
-
-        if (data.length === 0) {
-            message.textContent = "這個年份沒有資料。";
-            return;
-        }
-
-        data.sort((a, b) =>
-            Number(b.usage_rate) - Number(a.usage_rate)
-        );
-
-        data.forEach((item, index) => {
-            const tr = document.createElement("tr");
-
-            [
-                index + 1,
-                item.country,
-                item.year,
-                Number(item.usage_rate) + "%"
-            ].forEach(value => {
-                const td = document.createElement("td");
-                td.textContent = value;
-                tr.appendChild(td);
-            });
-
-            table.appendChild(tr);
-        });
-
-        message.textContent =
-            `成功！共取得 ${data.length} 筆資料，已完成排名。`;
-        message.style.color = "green";
-
-    } catch (error) {
-        message.textContent = "排名失敗：" + error.message;
-        message.style.color = "red";
-    }
-});
-
+// 初始載入首頁統計
+loadHomeStats();
 </script>
 
 </body>
