@@ -6,142 +6,254 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>使用網路的人口比例管理系統</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            margin: 0;
-            padding: 30px;
-            color: #1e293b;
-        }
+  
+* {
+    box-sizing: border-box;
+}
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-        }
+body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+    background: #f3f6fc;
+    margin: 0;
+    padding: 40px 24px;
+    color: #1e293b;
+}
 
-        h1 {
-            text-align: center;
-            color: #1e3a8a;
-        }
+.container {
+    max-width: 1180px;
+    margin: auto;
+}
 
-        .subtitle {
-            text-align: center;
-            color: #64748b;
-        }
+/* 首頁標題 */
+h1 {
+    color: #173b72;
+    font-size: 32px;
+    text-align: left;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            margin-top: 25px;
-            box-shadow: 0 3px 12px #00000010;
-        }
+.subtitle {
+    color: #718096;
+    text-align: left;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
 
-        .form-group {
-            margin-bottom: 15px;
-        }
+/* 卡片 */
+.card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 18px;
+    margin-top: 24px;
+    box-shadow: 0 5px 24px rgba(31, 56, 100, 0.06);
+    border: 1px solid #e8eef7;
+    transition: box-shadow 0.2s ease;
+}
 
-        label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-        }
+.card:hover {
+    box-shadow: 0 8px 28px rgba(31, 56, 100, 0.10);
+}
 
-        input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 11px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            font-size: 16px;
-        }
+h2 {
+    color: #203f70;
+    font-size: 21px;
+    margin-top: 0;
+    margin-bottom: 24px;
+    padding-left: 13px;
+    border-left: 5px solid #4385e8;
+}
 
-        button {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 15px;
-            margin: 3px;
-        }
+/* 輸入欄位 */
+.form-group {
+    margin-bottom: 18px;
+}
 
-        button:hover {
-            background: #1d4ed8;
-        }
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 600;
+    color: #40516b;
+    font-size: 14px;
+}
 
-        button:disabled {
-            background: #94a3b8;
-            cursor: not-allowed;
-        }
+input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce4f0;
+    border-radius: 10px;
+    font-size: 15px;
+    color: #26364d;
+    background: #f9fbfe;
+    outline: none;
+    transition: 0.2s;
+}
 
-        .secondary-button {
-            background: #64748b;
-        }
+input:focus {
+    border-color: #4385e8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(67, 133, 232, 0.12);
+}
 
-        .secondary-button:hover {
-            background: #475569;
-        }
+/* 按鈕 */
+button {
+    background: #3478dc;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 4px;
+    transition: 0.2s;
+}
 
-        .edit-button {
-            background: #0f766e;
-        }
+button:hover {
+    background: #205db8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(52, 120, 220, 0.2);
+}
 
-        .edit-button:hover {
-            background: #115e59;
-        }
+button:disabled {
+    background: #a5b4c8;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
 
-        .cancel-button {
-            background: #64748b;
-        }
+.secondary-button,
+.cancel-button {
+    background: #718096;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
+.secondary-button:hover,
+.cancel-button:hover {
+    background: #526176;
+}
 
-        th, td {
-            padding: 14px;
-            border-bottom: 1px solid #e2e8f0;
-            text-align: center;
-        }
+.edit-button {
+    background: #0f9385;
+}
 
-        th {
-            background: #dbeafe;
-        }
+.edit-button:hover {
+    background: #08766c;
+}
 
-        .rate {
-            color: #2563eb;
-            font-weight: bold;
-        }
+/* 訊息 */
+#message,
+#form-message,
+#search-message,
+#edit-message,
+#compare-message,
+#ranking-message {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 14px;
+}
 
-        #message {
-            color: #64748b;
-        }
+/* 表格 */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 18px;
+    overflow: hidden;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+}
 
-        #form-message, #search-message, #edit-message {
-            margin-top: 15px;
-            font-weight: bold;
-        }
+th, td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #e9eef5;
+    text-align: center;
+    font-size: 14px;
+}
 
-        @media (max-width: 650px) {
-            body {
-                padding: 12px;
-            }
+th {
+    background: #eaf2ff;
+    color: #244b82;
+    font-weight: 700;
+}
 
-            .card {
-                padding: 15px;
-                overflow-x: auto;
-            }
+td {
+    color: #46566d;
+    background: white;
+}
 
-            table {
-                min-width: 700px;
-            }
-        }
-    </style>
+tbody tr:hover td {
+    background: #f5f8ff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.rate {
+    color: #2672d5;
+    font-weight: 700;
+}
+
+/* 圖表 */
+#compare-chart {
+    margin-top: 22px;
+    max-height: 400px;
+}
+
+/* 修改區域 */
+#edit-card {
+    border: 1px solid #b9d9d5;
+    background: #fbfffe;
+}
+
+#edit-card[hidden] {
+    display: none;
+}
+
+/* 表單排版 */
+#add-form,
+#edit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+}
+
+#add-form button,
+#add-form p,
+#edit-form button,
+#edit-form p {
+    justify-self: start;
+}
+
+/* 平板及手機 */
+@media (max-width: 700px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 20px 15px;
+        overflow-x: auto;
+    }
+
+    #add-form,
+    #edit-form {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+    button {
+        padding: 11px 16px;
+    }
+}
+
 </head>
 
 <body>
