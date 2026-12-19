@@ -329,7 +329,7 @@ tr:hover td {
     width: auto;
     accent-color: #168568;
 }
-    
+
 footer {
     text-align: center;
     color: #9aa79f;
@@ -373,7 +373,7 @@ footer {
 
 <header>
     <div class="header-content">
-<h1>使用網路的人口比例管理系統</h1>
+        <h1>使用網路的人口比例管理系統</h1>
         <p>亞洲國家與地區網路使用率資料管理平台</p>
     </div>
 </header>
@@ -667,7 +667,6 @@ footer {
     </div>
 </section>
 
-
 </main>
 
 <footer>
@@ -678,6 +677,21 @@ footer {
 let allData = [];
 let usageChart = null;
 let currentEditId = null;
+
+// HTML 特殊字元處理
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[char];
+    });
+}
 
 // 頁面切換
 function showPage(pageId, button) {
@@ -737,10 +751,12 @@ async function loadHomeStats() {
         document.getElementById("countryCount").textContent = countries.size;
         document.getElementById("averageRate").textContent =
             data.length ? average.toFixed(2) + "%" : "0%";
+
     } catch (error) {
         document.getElementById("totalCount").textContent = "--";
         document.getElementById("countryCount").textContent = "--";
         document.getElementById("averageRate").textContent = "--";
+        console.error("首頁資料載入錯誤：", error);
     }
 }
 
@@ -752,14 +768,18 @@ async function loadData() {
     try {
         const data = await fetchData();
         renderQueryTable(data);
+
         document.getElementById("queryMessage").textContent =
             "目前共有 " + data.length + " 筆資料。";
+
     } catch (error) {
         tbody.innerHTML = '<tr><td colspan="5">資料載入失敗</td></tr>';
         document.getElementById("queryMessage").textContent = error.message;
+        console.error("資料查詢錯誤：", error);
     }
 }
 
+// 顯示查詢結果
 function renderQueryTable(data) {
     const tbody = document.getElementById("queryTable");
 
@@ -779,11 +799,13 @@ function renderQueryTable(data) {
     `).join("");
 }
 
+// 搜尋資料
 async function searchData() {
     const country = document.getElementById("searchCountry").value.trim();
     const year = document.getElementById("searchYear").value.trim();
 
     const params = new URLSearchParams();
+
     if (country) params.set("country", country);
     if (year) params.set("year", year);
 
@@ -796,14 +818,20 @@ async function searchData() {
         if (!response.ok) throw new Error("搜尋失敗");
 
         const data = await response.json();
-        if (!Array.isArray(data)) throw new Error(data.error || "資料格式不正確");
+
+        if (!Array.isArray(data)) {
+            throw new Error(data.error || "資料格式不正確");
+        }
 
         renderQueryTable(data);
+
         document.getElementById("queryMessage").textContent =
             "搜尋結果：" + data.length + " 筆資料。";
+
     } catch (error) {
         tbody.innerHTML = '<tr><td colspan="5">搜尋失敗</td></tr>';
         document.getElementById("queryMessage").textContent = error.message;
+        console.error("搜尋錯誤：", error);
     }
 }
 
@@ -835,9 +863,11 @@ document.getElementById("addForm").addEventListener("submit", async function(eve
 
         message.textContent = "新增成功！";
         this.reset();
-        loadHomeStats();
+        await loadHomeStats();
+
     } catch (error) {
         message.textContent = error.message;
+        console.error("新增資料錯誤：", error);
     }
 });
 
@@ -855,12 +885,15 @@ async function loadEditOptions() {
                     ${escapeHTML(item.country)}｜${escapeHTML(item.year)}｜${escapeHTML(item.usage_rate)}%
                 </option>
             `).join("");
+
     } catch (error) {
         select.innerHTML = '<option value="">資料載入失敗</option>';
         document.getElementById("editMessage").textContent = error.message;
+        console.error("修改資料選單錯誤：", error);
     }
 }
 
+// 選擇要修改的資料
 document.getElementById("editSelect").addEventListener("change", function() {
     const item = allData.find(row => String(row.id) === this.value);
     currentEditId = item ? item.id : null;
@@ -879,7 +912,8 @@ document.getElementById("editForm").addEventListener("submit", async function(ev
     event.preventDefault();
 
     if (currentEditId === null) {
-        document.getElementById("editMessage").textContent = "請先選擇要修改的資料。";
+        document.getElementById("editMessage").textContent =
+            "請先選擇要修改的資料。";
         return;
     }
 
@@ -891,11 +925,14 @@ document.getElementById("editForm").addEventListener("submit", async function(ev
     };
 
     try {
-        const response = await fetch("/api/data/" + encodeURIComponent(currentEditId), {
-            method: "PUT",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify(payload)
-        });
+        const response = await fetch(
+            "/api/data/" + encodeURIComponent(currentEditId),
+            {
+                method: "PUT",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(payload)
+            }
+        );
 
         const result = await response.json();
 
@@ -904,10 +941,13 @@ document.getElementById("editForm").addEventListener("submit", async function(ev
         }
 
         document.getElementById("editMessage").textContent = "修改成功！";
+
         await loadEditOptions();
-        loadHomeStats();
+        await loadHomeStats();
+
     } catch (error) {
         document.getElementById("editMessage").textContent = error.message;
+        console.error("修改資料錯誤：", error);
     }
 });
 
@@ -925,12 +965,15 @@ async function loadDeleteOptions() {
                     ${escapeHTML(item.country)}｜${escapeHTML(item.year)}｜${escapeHTML(item.usage_rate)}%
                 </option>
             `).join("");
+
     } catch (error) {
         select.innerHTML = '<option value="">資料載入失敗</option>';
         document.getElementById("deleteMessage").textContent = error.message;
+        console.error("刪除資料選單錯誤：", error);
     }
 }
 
+// 選擇刪除資料
 document.getElementById("deleteSelect").addEventListener("change", function() {
     const item = allData.find(row => String(row.id) === this.value);
 
@@ -956,9 +999,10 @@ async function deleteData() {
     }
 
     try {
-        const response = await fetch("/api/data/" + encodeURIComponent(id), {
-            method: "DELETE"
-        });
+        const response = await fetch(
+            "/api/data/" + encodeURIComponent(id),
+            {method: "DELETE"}
+        );
 
         const result = await response.json();
 
@@ -968,13 +1012,15 @@ async function deleteData() {
 
         message.textContent = "刪除成功！";
         document.getElementById("deletePreview").textContent = "";
+
         await loadDeleteOptions();
-        loadHomeStats();
+        await loadHomeStats();
+
     } catch (error) {
         message.textContent = error.message;
+        console.error("刪除資料錯誤：", error);
     }
 }
-
 
 // 使用率分析
 async function loadAnalysis() {
@@ -984,7 +1030,7 @@ async function loadAnalysis() {
     try {
         const data = await fetchData();
 
-        // 整理資料庫中的年份
+        // 取得資料庫中所有年份
         const years = [...new Set(data.map(item => String(item.year)))]
             .sort((a, b) => Number(b) - Number(a));
 
@@ -994,7 +1040,7 @@ async function loadAnalysis() {
                 `<option value="${escapeHTML(year)}">${escapeHTML(year)} 年</option>`
             ).join("");
 
-        // 整理資料庫中的國家
+        // 取得資料庫中所有國家
         const countries = [...new Set(data.map(item => item.country))]
             .sort((a, b) => a.localeCompare(b, "zh-Hant"));
 
@@ -1012,19 +1058,19 @@ async function loadAnalysis() {
             yearSelect.value = years[0];
         }
 
-        // 綁定選擇事件
         yearSelect.onchange = updateAnalysis;
+
         countryArea.querySelectorAll(".country-checkbox").forEach(box => {
             box.onchange = updateAnalysis;
         });
 
-        // 初次顯示分析
         updateAnalysis();
 
     } catch (error) {
         yearSelect.innerHTML = '<option value="">載入失敗</option>';
         countryArea.textContent = "國家資料載入失敗";
         document.getElementById("analysisMessage").textContent = error.message;
+        console.error("使用率分析錯誤：", error);
     }
 }
 
@@ -1033,6 +1079,7 @@ function selectAllCountries() {
     document.querySelectorAll(".country-checkbox").forEach(box => {
         box.checked = true;
     });
+
     updateAnalysis();
 }
 
@@ -1041,6 +1088,7 @@ function clearAllCountries() {
     document.querySelectorAll(".country-checkbox").forEach(box => {
         box.checked = false;
     });
+
     updateAnalysis();
 }
 
@@ -1073,7 +1121,11 @@ function updateAnalysis() {
                 <td>${index + 1}</td>
                 <td>${escapeHTML(item.country)}</td>
                 <td>${escapeHTML(item.year)}</td>
-                <td><span class="status">${escapeHTML(item.usage_rate)}%</span></td>
+                <td>
+                    <span class="status">
+                        ${escapeHTML(item.usage_rate)}%
+                    </span>
+                </td>
             </tr>
         `).join("");
     }
@@ -1101,6 +1153,7 @@ function updateAnalysis() {
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             scales: {
                 y: {
                     beginAtZero: true,
@@ -1122,7 +1175,10 @@ function updateAnalysis() {
     document.getElementById("analysisMessage").textContent =
         `目前選擇 ${year || "未選擇"} 年，共 ${filtered.length} 筆符合條件的資料。`;
 }
+
+// 載入首頁統計
 loadHomeStats();
+
 </script>
 
 </body>
