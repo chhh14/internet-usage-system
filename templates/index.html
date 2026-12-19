@@ -975,87 +975,154 @@ async function deleteData() {
     }
 }
 
+
 // 使用率分析
 async function loadAnalysis() {
+    const yearSelect = document.getElementById("analysisYear");
+    const countryArea = document.getElementById("analysisCountries");
+
     try {
         const data = await fetchData();
 
-        const sorted = [...data].sort(
-            (a, b) => Number(b.usage_rate) - Number(a.usage_rate)
-        );
+        // 整理資料庫中的年份
+        const years = [...new Set(data.map(item => String(item.year)))]
+            .sort((a, b) => Number(b) - Number(a));
 
-        const ranking = document.getElementById("rankingTable");
+        yearSelect.innerHTML =
+            '<option value="">請選擇年份</option>' +
+            years.map(year =>
+                `<option value="${escapeHTML(year)}">${escapeHTML(year)} 年</option>`
+            ).join("");
 
-        if (!sorted.length) {
-            ranking.innerHTML = '<tr><td colspan="4">目前沒有資料</td></tr>';
-        } else {
-            ranking.innerHTML = sorted.map((item, index) => `
-                <tr>
-                    <td>${index + 1}</td>
-                    <td>${escapeHTML(item.country)}</td>
-                    <td>${escapeHTML(item.year)}</td>
-                    <td><span class="status">${escapeHTML(item.usage_rate)}%</span></td>
-                </tr>
-            `).join("");
+        // 整理資料庫中的國家
+        const countries = [...new Set(data.map(item => item.country))]
+            .sort((a, b) => a.localeCompare(b, "zh-Hant"));
+
+        countryArea.innerHTML = countries.map(country => `
+            <label class="country-option">
+                <input type="checkbox"
+                       class="country-checkbox"
+                       value="${escapeHTML(country)}"
+                       checked>
+                ${escapeHTML(country)}
+            </label>
+        `).join("");
+
+        if (years.length > 0) {
+            yearSelect.value = years[0];
         }
 
-        const labels = data.map(item => item.country + " (" + item.year + ")");
-        const values = data.map(item => Number(item.usage_rate));
-
-        const ctx = document.getElementById("usageChart");
-
-        if (usageChart) usageChart.destroy();
-
-        usageChart = new Chart(ctx, {
-            type: "bar",
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: "網路使用率（%）",
-                    data: values,
-                    backgroundColor: "#55a98b",
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: true,
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        max: 100,
-                        title: {
-                            display: true,
-                            text: "使用率（%）"
-                        }
-                    }
-                },
-                plugins: {
-                    legend: {
-                        display: true
-                    }
-                }
-            }
+        // 綁定選擇事件
+        yearSelect.onchange = updateAnalysis;
+        countryArea.querySelectorAll(".country-checkbox").forEach(box => {
+            box.onchange = updateAnalysis;
         });
+
+        // 初次顯示分析
+        updateAnalysis();
+
     } catch (error) {
-        document.getElementById("rankingTable").innerHTML =
-            '<tr><td colspan="4">資料載入失敗</td></tr>';
+        yearSelect.innerHTML = '<option value="">載入失敗</option>';
+        countryArea.textContent = "國家資料載入失敗";
+        document.getElementById("analysisMessage").textContent = error.message;
     }
 }
 
-// 避免資料內容被當成 HTML 執行
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+// 全選國家
+function selectAllCountries() {
+    document.querySelectorAll(".country-checkbox").forEach(box => {
+        box.checked = true;
+    });
+    updateAnalysis();
 }
 
-// 初始載入首頁統計
-loadHomeStats();
+// 清除所有國家
+function clearAllCountries() {
+    document.querySelectorAll(".country-checkbox").forEach(box => {
+        box.checked = false;
+    });
+    updateAnalysis();
+}
+
+// 更新圖表與排名
+function updateAnalysis() {
+    const year = document.getElementById("analysisYear").value;
+
+    const selectedCountries = [
+        ...document.querySelectorAll(".country-checkbox:checked")
+    ].map(box => box.value);
+
+    const filtered = allData.filter(item =>
+        String(item.year) === year &&
+        selectedCountries.includes(item.country)
+    );
+
+    const sorted = [...filtered].sort(
+        (a, b) => Number(b.usage_rate) - Number(a.usage_rate)
+    );
+
+    // 更新排名
+    const ranking = document.getElementById("rankingTable");
+
+    if (!sorted.length) {
+        ranking.innerHTML =
+            '<tr><td colspan="4">沒有符合條件的資料</td></tr>';
+    } else {
+        ranking.innerHTML = sorted.map((item, index) => `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${escapeHTML(item.country)}</td>
+                <td>${escapeHTML(item.year)}</td>
+                <td><span class="status">${escapeHTML(item.usage_rate)}%</span></td>
+            </tr>
+        `).join("");
+    }
+
+    // 更新比較圖表
+    const labels = sorted.map(item => item.country);
+    const values = sorted.map(item => Number(item.usage_rate));
+
+    const ctx = document.getElementById("usageChart");
+
+    if (usageChart) {
+        usageChart.destroy();
+    }
+
+    usageChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "網路使用率（%）",
+                data: values,
+                backgroundColor: "#55a98b",
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: "使用率（%）"
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: true
+                }
+            }
+        }
+    });
+
+    document.getElementById("analysisMessage").textContent =
+        `目前選擇 ${year || "未選擇"} 年，共 ${filtered.length} 筆符合條件的資料。`;
+}
+
 </script>
 
 </body>
